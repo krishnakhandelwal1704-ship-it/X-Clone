@@ -1,0 +1,399 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum NotificationType {
+  like
+  repost
+  reply
+  follow
+  mention
+}
+
+enum ReportStatus {
+  open
+  reviewed
+  resolved
+  dismissed
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String?  @map("password_hash")
+  name         String
+  bio          String?  @default("")
+  avatarUrl    String?  @map("avatar_url")
+  bannerUrl    String?  @map("banner_url")
+  location     String?
+  website      String?
+  isAdmin      Boolean  @default(false) @map("is_admin")
+  isSuspended  Boolean  @default(false) @map("is_suspended")
+  emailDigest  Boolean  @default(true) @map("email_digest")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  accounts               Account[]
+  sessions               Session[]
+  posts                  Post[]
+  likes                  Like[]
+  reposts                Repost[]
+  bookmarks              Bookmark[]
+  followers              Follow[]            @relation("following")
+  following              Follow[]            @relation("follower")
+  pollVotes              PollVote[]
+  notificationsReceived  Notification[]      @relation("notification_receiver")
+  notificationsSent      Notification[]      @relation("notification_actor")
+  messagesSent           Message[]           @relation("message_sender")
+  messagesReceived       Message[]           @relation("message_receiver")
+  blocksInitiated        Block[]             @relation("blocker")
+  blocksReceived         Block[]             @relation("blocked")
+  mutesInitiated         Mute[]              @relation("muter")
+  mutesReceived          Mute[]              @relation("muted")
+  reportsFiled           Report[]            @relation("reporter")
+  reportsAgainst         Report[]            @relation("reported_user")
+  userLists              UserList[]
+  sentDirectMessages     DirectMessage[]     @relation("dmSender")
+  receivedDirectMessages DirectMessage[]     @relation("dmReceiver")
+  muteBlocksAsMuter      MuteBlock[]         @relation("muter")
+  muteBlocksAsTarget     MuteBlock[]         @relation("target")
+  communityNoteVotes     CommunityNoteVote[]
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String  @map("user_id")
+  type              String
+  provider          String
+  providerAccountId String  @map("provider_account_id")
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Post {
+  id           String    @id @default(cuid())
+  userId       String    @map("user_id")
+  text         String    @db.VarChar(280)
+  parentId     String?   @map("parent_id")
+  quotedPostId String?   @map("quoted_post_id")
+  scheduledAt  DateTime? @map("scheduled_at")
+  editedAt     DateTime? @map("edited_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent        Post?          @relation("replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies       Post[]         @relation("replies")
+  quotedPost    Post?          @relation("quotes", fields: [quotedPostId], references: [id], onDelete: SetNull)
+  quotes        Post[]         @relation("quotes")
+  media         PostMedia[]
+  edits         PostEdit[]
+  likes         Like[]
+  reposts       Repost[]
+  bookmarks     Bookmark[]
+  hashtags      PostHashtag[]
+  poll          Poll?
+  notifications Notification[]
+  reports       Report[]
+  communityNote CommunityNote?
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@index([parentId])
+  @@map("posts")
+}
+
+model PostMedia {
+  id     String  @id @default(cuid())
+  postId String  @map("post_id")
+  url    String
+  width  Int
+  height Int
+  alt    String? @default("")
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@map("post_media")
+}
+
+model PostEdit {
+  id        String   @id @default(cuid())
+  postId    String   @map("post_id")
+  oldText   String   @map("old_text") @db.VarChar(280)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@map("post_edits")
+}
+
+model Like {
+  userId    String   @map("user_id")
+  postId    String   @map("post_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([userId, postId])
+  @@map("likes")
+}
+
+model Repost {
+  userId    String   @map("user_id")
+  postId    String   @map("post_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([userId, postId])
+  @@map("reposts")
+}
+
+model Bookmark {
+  userId    String   @map("user_id")
+  postId    String   @map("post_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([userId, postId])
+  @@map("bookmarks")
+}
+
+model Follow {
+  followerId  String   @map("follower_id")
+  followingId String   @map("following_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  follower  User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
+  @@map("follows")
+}
+
+model Hashtag {
+  id    String        @id @default(cuid())
+  tag   String        @unique
+  posts PostHashtag[]
+
+  @@map("hashtags")
+}
+
+model PostHashtag {
+  postId    String @map("post_id")
+  hashtagId String @map("hashtag_id")
+
+  post    Post    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  hashtag Hashtag @relation(fields: [hashtagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, hashtagId])
+  @@map("post_hashtags")
+}
+
+model Poll {
+  id      String       @id @default(cuid())
+  postId  String       @unique @map("post_id")
+  endsAt  DateTime     @map("ends_at")
+  options PollOption[]
+  votes   PollVote[]
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@map("polls")
+}
+
+model PollOption {
+  id     String     @id @default(cuid())
+  pollId String     @map("poll_id")
+  label  String     @db.VarChar(80)
+  votes  PollVote[]
+
+  poll Poll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+
+  @@map("poll_options")
+}
+
+model PollVote {
+  pollId   String @map("poll_id")
+  optionId String @map("option_id")
+  userId   String @map("user_id")
+
+  poll   Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  option PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([pollId, userId])
+  @@map("poll_votes")
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  type      NotificationType
+  actorId   String           @map("actor_id")
+  postId    String?          @map("post_id")
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user  User  @relation("notification_receiver", fields: [userId], references: [id], onDelete: Cascade)
+  actor User  @relation("notification_actor", fields: [actorId], references: [id], onDelete: Cascade)
+  post  Post? @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read, createdAt])
+  @@map("notifications")
+}
+
+model Message {
+  id         String    @id @default(cuid())
+  senderId   String    @map("sender_id")
+  receiverId String    @map("receiver_id")
+  text       String    @db.Text
+  mediaUrl   String?   @map("media_url")
+  readAt     DateTime? @map("read_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  sender   User @relation("message_sender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("message_receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@index([senderId, receiverId, createdAt])
+  @@map("messages")
+}
+
+model Block {
+  userId    String   @map("user_id")
+  targetId  String   @map("target_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User @relation("blocker", fields: [userId], references: [id], onDelete: Cascade)
+  target User @relation("blocked", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@id([userId, targetId])
+  @@map("blocks")
+}
+
+model Mute {
+  userId    String   @map("user_id")
+  targetId  String   @map("target_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User @relation("muter", fields: [userId], references: [id], onDelete: Cascade)
+  target User @relation("muted", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@id([userId, targetId])
+  @@map("mutes")
+}
+
+model Report {
+  id         String       @id @default(cuid())
+  reporterId String       @map("reporter_id")
+  postId     String?      @map("post_id")
+  userId     String?      @map("user_id")
+  reason     String       @db.Text
+  status     ReportStatus @default(open)
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  reporter     User  @relation("reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  post         Post? @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reportedUser User? @relation("reported_user", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@map("reports")
+}
+
+model UserList {
+  id        String           @id @default(cuid())
+  ownerId   String
+  name      String
+  isPrivate Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  owner     User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  members   UserListMember[]
+}
+
+model UserListMember {
+  listId   String
+  memberId String
+  list     UserList @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@id([listId, memberId])
+}
+
+model DirectMessage {
+  id         String   @id @default(cuid())
+  senderId   String
+  receiverId String
+  body       String
+  createdAt  DateTime @default(now())
+  sender     User     @relation("dmSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver   User     @relation("dmReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+model MuteBlock {
+  id       String @id @default(cuid())
+  muterId  String
+  targetId String
+  mode     String
+  muter    User   @relation("muter", fields: [muterId], references: [id], onDelete: Cascade)
+  target   User   @relation("target", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([muterId, targetId, mode])
+}
+
+model CommunityNote {
+  id        String              @id @default(cuid())
+  postId    String              @unique
+  authorId  String
+  noteText  String
+  createdAt DateTime            @default(now())
+  post      Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  votes     CommunityNoteVote[]
+}
+
+model CommunityNoteVote {
+  noteId  String
+  userId  String
+  helpful Boolean
+  note    CommunityNote @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, userId])
+}

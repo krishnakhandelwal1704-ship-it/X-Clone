@@ -1,0 +1,570 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes horizonShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+.tech-login-bg {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f4f8ff;
+  background-image: url("data:image/svg+xml,%0A%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20900%22%20preserveAspectRatio%3D%22none%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22skyGlow%22%20cx%3D%2250%25%22%20cy%3D%2222%25%22%20r%3D%2265%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23dbeafe%22%20stop-opacity%3D%220.95%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23eff6ff%22%20stop-opacity%3D%220.8%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f8fafc%22%20stop-opacity%3D%221%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22beam%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%220%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233b82f6%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%232563eb%22%20stop-opacity%3D%220.55%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%233b82f6%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3Cpattern%20id%3D%22dots%22%20width%3D%2228%22%20height%3D%2228%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%223%22%20cy%3D%223%22%20r%3D%221.4%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%220.22%22%2F%3E%0A%20%20%20%20%3C%2Fpattern%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221440%22%20height%3D%22900%22%20fill%3D%22url(%23skyGlow)%22%2F%3E%0A%20%20%3Crect%20width%3D%221440%22%20height%3D%22900%22%20fill%3D%22url(%23dots)%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M-80%20620%20Q%20720%20260%201520%20620%22%20fill%3D%22none%22%20stroke%3D%22url(%23beam)%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M-80%20660%20Q%20720%20315%201520%20660%22%20fill%3D%22none%22%20stroke%3D%22url(%23beam)%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M-80%20705%20Q%20720%20375%201520%20705%22%20fill%3D%22none%22%20stroke%3D%22url(%23beam)%22%20stroke-width%3D%221.5%22%20opacity%3D%220.45%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M-80%20755%20Q%20720%20440%201520%20755%22%20fill%3D%22none%22%20stroke%3D%22url(%23beam)%22%20stroke-width%3D%221.2%22%20opacity%3D%220.3%22%2F%3E%0A%3C%2Fsvg%3E%0A");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.tech-login-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.xclone-constellation-bg {
+  min-height: 100vh;
+  background-color: #e6e9ef;
+  background-image: radial-gradient(circle at 78% 36%, rgba(255, 255, 255, 0.72), rgba(226, 232, 240, 0.4) 55%, rgba(203, 213, 225, 0.35) 100%);
+}
+
+
+
+/* XCLONE_LOGIN_PAGE_POLISH_START */
+/* Compact login card centered slightly downward inside viewport */
+
+
+
+/* XCLONE_LOGIN_PAGE_POLISH_END */
+
+/* XCLONE_CLEAN_DARK_START */
+/* 1. Base Canvas */
+body:not([data-login-page="true"]),
+body:not([data-login-page="true"]) > div,
+body:not([data-login-page="true"]) [class*="min-h-screen"] {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #e7e9ea !important;
+}
+
+/* 2. Left Sidebar (clean flat dark, no bulky borders on links) */
+body:not([data-login-page="true"]) aside:first-of-type > div {
+  background-color: #000000 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+body:not([data-login-page="true"]) aside:first-of-type a,
+body:not([data-login-page="true"]) aside:first-of-type button {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body:not([data-login-page="true"]) aside:first-of-type a:hover,
+body:not([data-login-page="true"]) aside:first-of-type button:hover {
+  background-color: #181818 !important;
+}
+
+/* 3. Center Column & Sticky Headers */
+body:not([data-login-page="true"]) main,
+body:not([data-login-page="true"]) main[class*="bg-white"] {
+  background-color: #000000 !important;
+  border-left: 1px solid #2f3336 !important;
+  border-right: 1px solid #2f3336 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #e7e9ea !important;
+}
+body:not([data-login-page="true"]) header,
+body:not([data-login-page="true"]) main header {
+  background-color: rgba(0, 0, 0, 0.82) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #2f3336 !important;
+  color: #e7e9ea !important;
+}
+
+/* 4. Feed Articles & Media */
+body:not([data-login-page="true"]) article {
+  background-color: #000000 !important;
+  border-bottom: 1px solid #2f3336 !important;
+  padding: 16px 20px !important;
+  color: #e7e9ea !important;
+}
+body:not([data-login-page="true"]) article:hover {
+  background-color: #080808 !important;
+}
+body:not([data-login-page="true"]) article img {
+  border-radius: 16px !important;
+  border: 1px solid #2f3336 !important;
+}
+
+/* 5. Right Rail Widgets */
+body:not([data-login-page="true"]) aside:last-of-type > div,
+body:not([data-login-page="true"]) aside div[class*="rounded-2xl"] {
+  background-color: #16181c !important;
+  border: 1px solid #2f3336 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: #e7e9ea !important;
+}
+
+/* 6. ALL Modals & Dialogs (fixes Edit Profile modal completely) */
+body:not([data-login-page="true"]) [role="dialog"],
+body:not([data-login-page="true"]) .fixed [class*="bg-white"],
+body:not([data-login-page="true"]) .fixed [class*="rounded-2xl"],
+body:not([data-login-page="true"]) .fixed [class*="rounded-3xl"] {
+  background-color: #000000 !important;
+  border: 1px solid #2f3336 !important;
+  color: #e7e9ea !important;
+}
+
+/* 7. ALL Inputs, Textareas & Search Bars */
+body:not([data-login-page="true"]) input:not([data-login-input="true"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+body:not([data-login-page="true"]) textarea,
+body:not([data-login-page="true"]) select {
+  background-color: #16181c !important;
+  border: 1px solid #2f3336 !important;
+  color: #e7e9ea !important;
+}
+body:not([data-login-page="true"]) input::placeholder,
+body:not([data-login-page="true"]) textarea::placeholder {
+  color: #71767b !important;
+}
+body:not([data-login-page="true"]) input:focus,
+body:not([data-login-page="true"]) textarea:focus {
+  border-color: #1d9bf0 !important;
+  outline: none !important;
+}
+body:not([data-login-page="true"]) form textarea[placeholder*="What"] {
+  background-color: transparent !important;
+  border: none !important;
+  font-size: 18px !important;
+}
+body:not([data-login-page="true"]) input[type="search"],
+body:not([data-login-page="true"]) input[placeholder*="Search"] {
+  background-color: #202327 !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+}
+
+/* 8. Profile Promo / Info Cards */
+body:not([data-login-page="true"]) main [class*="rounded-2xl"][class*="bg-"],
+body:not([data-login-page="true"]) main [class*="border"][class*="rounded-2xl"] {
+  background-color: #16181c !important;
+  border-color: #2f3336 !important;
+  color: #e7e9ea !important;
+}
+
+/* 9. Typography Contrast */
+body:not([data-login-page="true"]) .text-zinc-950,
+body:not([data-login-page="true"]) .text-zinc-900,
+body:not([data-login-page="true"]) .text-zinc-800 {
+  color: #e7e9ea !important;
+}
+body:not([data-login-page="true"]) .text-zinc-700,
+body:not([data-login-page="true"]) .text-zinc-600,
+body:not([data-login-page="true"]) .text-zinc-500 {
+  color: #71767b !important;
+}
+
+/* 10. Buttons: Dark Outline (Cancel / Edit profile) & Primary White Pill (Post / Save) */
+body:not([data-login-page="true"]) button[class*="bg-white"],
+body:not([data-login-page="true"]) a[class*="bg-white"] {
+  background-color: transparent !important;
+  color: #e7e9ea !important;
+  border: 1px solid #536471 !important;
+}
+body:not([data-login-page="true"]) button[class*="bg-white"]:hover,
+body:not([data-login-page="true"]) a[class*="bg-white"]:hover {
+  background-color: rgba(239, 243, 244, 0.1) !important;
+}
+body:not([data-login-page="true"]) button[class*="bg-zinc-950"],
+body:not([data-login-page="true"]) button[class*="bg-black"],
+body:not([data-login-page="true"]) aside:first-of-type button[class*="bg-zinc-950"] {
+  background-color: #eff3f4 !important;
+  color: #0f1419 !important;
+  border: none !important;
+}
+body:not([data-login-page="true"]) button[class*="bg-zinc-950"]:hover,
+body:not([data-login-page="true"]) button[class*="bg-black"]:hover {
+  background-color: #d7dbdc !important;
+}
+/* 11. Fix sticky profile top bar above cover photo (even if rendered as div, not header) */
+body:not([data-login-page="true"]) main > div[class*="sticky"],
+body:not([data-login-page="true"]) main [class*="sticky"][class*="top-0"],
+body:not([data-login-page="true"]) main [class*="backdrop-blur"] {
+  background-color: rgba(0, 0, 0, 0.84) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #2f3336 !important;
+  color: #e7e9ea !important;
+}
+
+/* 12. Fix right-rail Search bar outer white wrapper pill */
+body:not([data-login-page="true"]) aside:last-of-type form,
+body:not([data-login-page="true"]) aside:last-of-type form > div,
+body:not([data-login-page="true"]) aside:last-of-type div:has(> input[placeholder*="Search"]),
+body:not([data-login-page="true"]) aside:last-of-type div:has(> input[type="search"]) {
+  background-color: #202327 !important;
+  border: 1px solid transparent !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+body:not([data-login-page="true"]) aside:last-of-type input[placeholder*="Search"],
+body:not([data-login-page="true"]) aside:last-of-type input[type="search"] {
+  background-color: transparent !important;
+  border: none !important;
+  color: #e7e9ea !important;
+}
+/* 13. /search Featured Hashtags card height & Search button contrast */
+body:not([data-login-page="true"]) main .grid > div {
+  align-self: start !important;
+  height: fit-content !important;
+}
+body:not([data-login-page="true"]) main button[type="submit"],
+body:not([data-login-page="true"]) main form button:not([aria-label]) {
+  background-color: #1d9bf0 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+body:not([data-login-page="true"]) main button[type="submit"]:hover,
+body:not([data-login-page="true"]) main form button:not([aria-label]):hover {
+  background-color: #1a8cd8 !important;
+}
+/* 14. Remove greyish stretch on /search Featured Hashtags card */
+body:not([data-login-page="true"]) main .grid,
+body:not([data-login-page="true"]) main [class*="grid-cols"] {
+  align-items: start !important;
+  background-color: transparent !important;
+}
+body:not([data-login-page="true"]) main .grid > div,
+body:not([data-login-page="true"]) main [class*="grid-cols"] > div {
+  background-color: #16181c !important;
+  background-image: none !important;
+  border: 1px solid #2f3336 !important;
+  border-radius: 16px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+  box-shadow: none !important;
+}
+body:not([data-login-page="true"]) main .grid > div > div:empty,
+body:not([data-login-page="true"]) main .grid > div::after,
+body:not([data-login-page="true"]) main .grid > div::before {
+  display: none !important;
+  content: none !important;
+}
+/* XCLONE_CLEAN_DARK_END */
+
+/* XCLONE_DM_FINAL_START */
+body:not([data-login-page="true"]) main > div[class*="grid-cols"] {
+  grid-template-columns: 240px minmax(0, 1fr) !important;
+  border: none !important;
+  background: #000000 !important;
+  height: calc(100vh - 56px) !important;
+  min-height: calc(100vh - 56px) !important;
+  max-height: calc(100vh - 56px) !important;
+  overflow: hidden !important;
+}
+
+body:not([data-login-page="true"]) main aside,
+body:not([data-login-page="true"]) main aside > div,
+body:not([data-login-page="true"]) main aside > div > div,
+body:not([data-login-page="true"]) main aside button,
+body:not([data-login-page="true"]) main aside button[data-active="false"],
+body:not([data-login-page="true"]) main aside a {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #e7e9ea !important;
+  min-width: 0 !important;
+}
+body:not([data-login-page="true"]) main aside button[data-active="true"] {
+  background: #16181c !important;
+  background-color: #16181c !important;
+  border-right: 2px solid #1d9bf0 !important;
+}
+body:not([data-login-page="true"]) main aside button p:first-child {
+  color: #f4f4f5 !important;
+}
+body:not([data-login-page="true"]) main aside button p:last-child {
+  color: #8b98a5 !important;
+}
+
+body:not([data-login-page="true"]) main section {
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Composer: wide input + safe Send button (zero merge/compression) */
+body:not([data-login-page="true"]) [data-dm-composer="true"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 12px 16px !important;
+  background: #000000 !important;
+  border-top: 1px solid #2f3336 !important;
+  box-sizing: border-box !important;
+}
+body:not([data-login-page="true"]) [data-dm-composer="true"] input {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  border-radius: 9999px !important;
+  background: #16181c !important;
+  border: 1px solid #2f3336 !important;
+  padding: 11px 18px !important;
+  color: #e7e9ea !important;
+}
+body:not([data-login-page="true"]) [data-dm-composer="true"] button[type="submit"] {
+  width: auto !important;
+  min-width: 84px !important;
+  white-space: nowrap !important;
+  border-radius: 9999px !important;
+  background: #1d9bf0 !important;
+  color: #ffffff !important;
+  padding: 11px 22px !important;
+  font-weight: 700 !important;
+}
+/* XCLONE_DM_FINAL_END */
+
+/* XCLONE_GLOBAL_ROW_HOVER_START */
+/* Prevent whitish hover washout on /follow creator rows & feed items */
+body:not([data-login-page="true"]) main [class*="divide-y"] > div:hover,
+body:not([data-login-page="true"]) main [class*="divide-y"] > a:hover,
+body:not([data-login-page="true"]) main article:hover,
+body:not([data-login-page="true"]) main [data-testid*="user"]:hover,
+body:not([data-login-page="true"]) main [class*="border-b"]:has(button):hover {
+  background-color: #16181c !important;
+  background-image: none !important;
+  color: #e7e9ea !important;
+  box-shadow: none !important;
+}
+
+body:not([data-login-page="true"]) main [class*="divide-y"] > div:hover p,
+body:not([data-login-page="true"]) main [class*="divide-y"] > div:hover span:not(button *),
+body:not([data-login-page="true"]) main article:hover p,
+body:not([data-login-page="true"]) main article:hover span:not(button *) {
+  color: inherit !important;
+}
+
+/* Keep Follow / Following pill buttons crisp on row hover */
+body:not([data-login-page="true"]) main button[class*="rounded-full"]:hover {
+  box-shadow: none !important;
+}
+/* XCLONE_GLOBAL_ROW_HOVER_END */
+
+/* XCLONE_AVATAR_SILHOUETTE_START */
+body:not([data-login-page="true"]) img[alt*="avatar" i][src=""],
+body:not([data-login-page="true"]) img[data-avatar="true"]:not([src]) {
+  content: url("/images/default-avatar.svg");
+  background-color: #cfd9de !important;
+}
+/* XCLONE_AVATAR_SILHOUETTE_END */
+
+
+
+/* LOGIN_SPLIT_THEME */
+[data-login-split="true"],
+[data-login-split="true"] > div,
+[data-login-right="true"] {
+  background-color: #e9e5de !important;
+  background: #e9e5de !important;
+  color: #0b0b0b !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-login-card="true"] {
+  background-color: #f5f2ec !important;
+  color: #111111 !important;
+  border: 1px solid #d6d0c4 !important;
+}
+
+[data-login-split="true"] input {
+  background-color: #faf8f5 !important;
+  color: #111111 !important;
+  border-color: #c9c2b6 !important;
+}
+
+[data-login-x="true"] {
+  color: #000000 !important;
+}
+
+
+/* LOGIN_INPUT_BEIGE_LOCK */
+main.login-split-root input,
+main.login-split-root input[data-login-input="true"],
+main.login-split-root input[type="email"],
+main.login-split-root input[type="password"] {
+  background: #faf8f5 !important;
+  background-color: #faf8f5 !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  caret-color: #111111 !important;
+  border: 1.5px solid #c9c2b6 !important;
+  opacity: 1 !important;
+}
+main.login-split-root input::placeholder {
+  color: #5a554c !important;
+  -webkit-text-fill-color: #5a554c !important;
+  opacity: 1 !important;
+}
+main.login-split-root input:-webkit-autofill,
+main.login-split-root input:-webkit-autofill:hover,
+main.login-split-root input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #faf8f5 inset !important;
+  -webkit-text-fill-color: #111111 !important;
+  border: 1.5px solid #c9c2b6 !important;
+}
+
+/* DARK_HOVER_KILL_WHITE */
+body:not([data-login-page="true"]) a:hover,
+body:not([data-login-page="true"]) button:hover {
+  background-color: #16181c !important;
+}
+body:not([data-login-page="true"]) button[type="submit"]:hover,
+body:not([data-login-page="true"]) a.bg-\[\#1d9bf0\]:hover,
+body:not([data-login-page="true"]) button.bg-\[\#1d9bf0\]:hover {
+  background-color: #1a8cd8 !important;
+}
+body:not([data-login-page="true"]) a[class*="bg-white"]:hover,
+body:not([data-login-page="true"]) button[class*="bg-white"]:hover {
+  background-color: #d7d9dc !important;
+  color: #0f1419 !important;
+}
+
+/* LOGIN_SPLIT_SSR_CSS */
+
+main.login-split-root {
+  background: #e9e5de !important;
+  background-color: #e9e5de !important;
+  color: #111111 !important;
+  margin: 0 !important;
+  min-height: 100vh !important;
+}
+.login-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background: #e9e5de !important;
+}
+@media (min-width: 768px) {
+  .login-split-grid {
+    grid-template-columns: minmax(480px, 580px) 1fr;
+    align-items: center;
+  }
+}
+.login-left-pane {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 36px 28px 36px 32px;
+  background: #e9e5de !important;
+  min-height: 100vh;
+}
+@media (min-width: 768px) {
+  .login-left-pane {
+    padding-left: 80px;
+  }
+}
+.login-card-box {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 16px;
+  border: 1px solid #d6d0c4 !important;
+  background: #f5f2ec !important;
+  padding: 36px 34px;
+  color: #111111 !important;
+}
+main.login-split-root input,
+main.login-split-root input[type="email"],
+main.login-split-root input[type="password"] {
+  width: 100% !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #c9c2b6 !important;
+  background: #faf8f5 !important;
+  background-color: #faf8f5 !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  caret-color: #111111 !important;
+  padding: 13px 16px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+main.login-split-root input::placeholder {
+  color: #5a554c !important;
+  -webkit-text-fill-color: #5a554c !important;
+  opacity: 1 !important;
+}
+main.login-split-root input:-webkit-autofill,
+main.login-split-root input:-webkit-autofill:hover,
+main.login-split-root input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #faf8f5 inset !important;
+  -webkit-text-fill-color: #111111 !important;
+  border: 1.5px solid #c9c2b6 !important;
+}
+.login-right-pane {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 28px;
+  min-height: 280px;
+  background: #e9e5de !important;
+  border: none !important;
+}
+
+/* LOGIN_INPUT_INSTANT_BEIGE */
+main.login-split-root input[data-login-input="true"],
+main.login-split-root input[type="email"],
+main.login-split-root input[type="password"] {
+  background: #faf8f5 !important;
+  background-color: #faf8f5 !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  border: 1.5px solid #c9c2b6 !important;
+  transition: none !important;
+}
+main.login-split-root input:-webkit-autofill,
+main.login-split-root input:-webkit-autofill:hover,
+main.login-split-root input:-webkit-autofill:focus,
+main.login-split-root input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #faf8f5 inset !important;
+  box-shadow: 0 0 0 1000px #faf8f5 inset !important;
+  -webkit-text-fill-color: #111111 !important;
+  background-color: #faf8f5 !important;
+  transition: background-color 9999s ease-in-out 0s !important;
+}

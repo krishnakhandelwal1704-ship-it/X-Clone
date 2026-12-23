@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env*.local
+*.png
+*.jpg
+*.jpeg
+.DS_Store
