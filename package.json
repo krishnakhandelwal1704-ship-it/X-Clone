@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma skills sync || exit 0",
+    "postinstall": "prisma generate",
     "server:dev": "tsx src/server/index.ts",
     "server:start": "NODE_ENV=production tsx src/server/index.ts"
   },
