@@ -63,9 +63,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           .replace(/[^a-z0-9_]/g, "_")
           .slice(0, 14) || "user";
         const suffix = Math.random().toString(36).slice(2, 6);
-        return baseAdapter.createUser!({
-          ...user,
-          // @ts-expect-error Prisma schema requires username on users table
+        const createUserFn = baseAdapter.createUser as unknown as (
+          data: Record<string, unknown>
+        ) => ReturnType<NonNullable<typeof baseAdapter.createUser>>;
+        return createUserFn({
+          ...(user as unknown as Record<string, unknown>),
           username: `${base}_${suffix}`,
         });
       },
