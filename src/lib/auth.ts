@@ -57,14 +57,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     const baseAdapter = PrismaAdapter(prisma);
     return {
       ...baseAdapter,
-      async createUser(data) {
-        const base = (data.email?.split("@")[0] || data.name || "user")
+      async createUser(user) {
+        const base = (user.email?.split("@")[0] || user.name || "user")
           .toLowerCase()
           .replace(/[^a-z0-9_]/g, "_")
           .slice(0, 14) || "user";
         const suffix = Math.random().toString(36).slice(2, 6);
         return baseAdapter.createUser!({
-          ...data,
+          ...user,
+          // @ts-expect-error Prisma schema requires username on users table
           username: `${base}_${suffix}`,
         });
       },
