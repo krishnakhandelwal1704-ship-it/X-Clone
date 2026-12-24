@@ -53,7 +53,23 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET,
-  adapter: PrismaAdapter(prisma),
+  adapter: (() => {
+    const baseAdapter = PrismaAdapter(prisma);
+    return {
+      ...baseAdapter,
+      async createUser(data) {
+        const base = (data.email?.split("@")[0] || data.name || "user")
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "_")
+          .slice(0, 14) || "user";
+        const suffix = Math.random().toString(36).slice(2, 6);
+        return baseAdapter.createUser!({
+          ...data,
+          username: `${base}_${suffix}`,
+        });
+      },
+    };
+  })(),
   session: { strategy: "jwt" },
   pages: { signIn: "/login" },
   providers,
